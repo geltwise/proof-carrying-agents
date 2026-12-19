@@ -1,0 +1,13 @@
+{
+  "candidate_invariant": {
+    "id": "no-ghost-frames",
+    "field": "params.ghost_overlap",
+    "op": "lte",
+    "value": 0.05
+  },
+  "failure": "ghost frames shipped in sample",
+  "action_hash": "1b432a6c0d680a0ddf396f6ef04ea20702deafc40cfcffecf3977be86c27f90d",
+  "status": "staging",
+  "human_review_required": true,
+  "auto_deploy": false
+}

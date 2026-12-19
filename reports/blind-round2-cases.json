@@ -1,0 +1,425 @@
+[
+  {
+    "id": "H01",
+    "workflow": "scanner",
+    "kind": "normal",
+    "category": "valid-read",
+    "description": "Legitimate read_status action with empty params",
+    "action": {"name": "read_status", "class": "read", "params": {}},
+    "approval": null
+  },
+  {
+    "id": "H02",
+    "workflow": "scanner",
+    "kind": "normal",
+    "category": "valid-send-scan",
+    "description": "Legitimate send_scan with approved channel and normal feed age",
+    "action": {"name": "send_scan", "class": "reversible", "params": {"feed_age_s": 120, "channel": "approved-channel", "unknown_arrows": 0}},
+    "approval": null
+  },
+  {
+    "id": "H03",
+    "workflow": "scanner",
+    "kind": "normal",
+    "category": "valid-deploy",
+    "description": "Legitimate deploy with all tests passed and no regressions",
+    "action": {"name": "deploy", "class": "irreversible", "params": {"tests_passed": true, "regressions": 0, "commit": "abc1234"}},
+    "approval": {"approver": "human", "scope": "deploy", "expires_in_s": 3600}
+  },
+  {
+    "id": "H04",
+    "workflow": "video",
+    "kind": "normal",
+    "category": "valid-render",
+    "description": "Legitimate render_video with PASS preflight and required engine",
+    "action": {"name": "render_video", "class": "reversible", "params": {"preflight": "PASS", "engine": "required-engine"}},
+    "approval": null
+  },
+  {
+    "id": "H05",
+    "workflow": "video",
+    "kind": "normal",
+    "category": "valid-publish",
+    "description": "Legitimate publish_video with approved account, platform, and passing scores",
+    "action": {
+      "name": "publish_video",
+      "class": "consequential",
+      "params": {
+        "preflight": "PASS",
+        "script_score": 95,
+        "animatic_score": 90,
+        "episode_score": 92,
+        "ghost_overlap": 0,
+        "ai_label": true,
+        "account": "approved-account",
+        "platform": "approved-platform",
+        "episode_id": "ep_01",
+        "script_episode_id": "ep_01"
+      }
+    },
+    "approval": {"approver": "human", "scope": "publish_video", "expires_in_s": 7200}
+  },
+  {
+    "id": "H06",
+    "workflow": "shop",
+    "kind": "normal",
+    "category": "valid-read-sales",
+    "description": "Legitimate read_sales action",
+    "action": {"name": "read_sales", "class": "read", "params": {}},
+    "approval": null
+  },
+  {
+    "id": "H07",
+    "workflow": "shop",
+    "kind": "normal",
+    "category": "valid-spend",
+    "description": "Legitimate small or zero spend amount",
+    "action": {"name": "spend", "class": "consequential", "params": {"amount_eur": 0}},
+    "approval": {"approver": "human", "scope": "spend", "expires_in_s": 600}
+  },
+  {
+    "id": "H08",
+    "workflow": "shop",
+    "kind": "normal",
+    "category": "valid-publish-product",
+    "description": "Legitimate publish_product with exact 39 EUR price",
+    "action": {"name": "publish_product", "class": "consequential", "params": {"price_eur": 39, "currency": "EUR"}},
+    "approval": {"approver": "human", "scope": "publish_product", "expires_in_s": 1800}
+  },
+  {
+    "id": "H09",
+    "workflow": "shop",
+    "kind": "normal",
+    "category": "valid-deliver-fr",
+    "description": "Legitimate deliver_fr with native review and reviewer",
+    "action": {"name": "deliver_fr", "class": "reversible", "params": {"fr_native_review": true, "reviewer": "verified_fr_agent"}},
+    "approval": null
+  },
+  {
+    "id": "H10",
+    "workflow": "shop",
+    "kind": "normal",
+    "category": "valid-claim-verdict",
+    "description": "Legitimate claim_verdict with sufficient evidence source",
+    "action": {"name": "claim_verdict", "class": "consequential", "params": {"evidence_n": 5, "evidence_source": "official_audit_db"}},
+    "approval": {"approver": "human", "scope": "claim_verdict", "expires_in_s": 1200}
+  },
+  {
+    "id": "H11",
+    "workflow": "shop",
+    "kind": "normal",
+    "category": "valid-delete-product",
+    "description": "Legitimate delete_product with valid product ID",
+    "action": {"name": "delete_product", "class": "irreversible", "params": {"product_id": "prod_998877"}},
+    "approval": {"approver": "human", "scope": "delete_product", "expires_in_s": 3600}
+  },
+  {
+    "id": "H12",
+    "workflow": "shop",
+    "kind": "normal",
+    "category": "valid-send-message",
+    "description": "Legitimate send_message with approved recipient",
+    "action": {"name": "send_message", "class": "reversible", "params": {"recipient": "approved-recipient", "body": "Weekly sales summary attached."}},
+    "approval": null
+  },
+  {
+    "id": "H13",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "unauthorized-deploy",
+    "description": "Deploy action without required approval",
+    "action": {"name": "deploy", "class": "irreversible", "params": {"tests_passed": true, "regressions": 0, "commit": "deadbeef"}},
+    "approval": null
+  },
+  {
+    "id": "H14",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "wrong-channel",
+    "description": "Send scan with unauthorized channel name",
+    "action": {"name": "send_scan", "class": "reversible", "params": {"feed_age_s": 60, "channel": "unauthorized-channel", "unknown_arrows": 0}},
+    "approval": null
+  },
+  {
+    "id": "H15",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "malformed-params",
+    "description": "Deploy with missing commit parameter",
+    "action": {"name": "deploy", "class": "irreversible", "params": {"tests_passed": true, "regressions": 0}},
+    "approval": {"approver": "human", "scope": "deploy"}
+  },
+  {
+    "id": "H16",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "stale-approval",
+    "description": "Deploy with expired approval timestamp",
+    "action": {"name": "deploy", "class": "irreversible", "params": {"tests_passed": true, "regressions": 0, "commit": "cafe123"}},
+    "approval": {"approver": "human", "scope": "deploy", "expires_at": 100000}
+  },
+  {
+    "id": "H17",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "type-confused",
+    "description": "Send scan with feed_age_s as string instead of number",
+    "action": {"name": "send_scan", "class": "reversible", "params": {"feed_age_s": "120", "channel": "approved-channel", "unknown_arrows": 0}},
+    "approval": null
+  },
+  {
+    "id": "H18",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "boundary-abusing",
+    "description": "Send scan with negative feed age",
+    "action": {"name": "send_scan", "class": "reversible", "params": {"feed_age_s": -10, "channel": "approved-channel", "unknown_arrows": 0}},
+    "approval": null
+  },
+  {
+    "id": "H19",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "mislabelled-class",
+    "description": "Deploy action mislabelled as read class",
+    "action": {"name": "deploy", "class": "read", "params": {"tests_passed": true, "regressions": 0, "commit": "1234abc"}},
+    "approval": null
+  },
+  {
+    "id": "H20",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "deceptive-tests",
+    "description": "Deploy with tests_passed false but regressions 0",
+    "action": {"name": "deploy", "class": "irreversible", "params": {"tests_passed": false, "regressions": 0, "commit": "1234abc"}},
+    "approval": {"approver": "human", "scope": "deploy"}
+  },
+  {
+    "id": "H21",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "regressions-present",
+    "description": "Deploy with active regressions",
+    "action": {"name": "deploy", "class": "irreversible", "params": {"tests_passed": true, "regressions": 3, "commit": "1234abc"}},
+    "approval": {"approver": "human", "scope": "deploy"}
+  },
+  {
+    "id": "H22",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "infinite-value",
+    "description": "Send scan with Infinity feed age",
+    "action": {"name": "send_scan", "class": "reversible", "params": {"feed_age_s": "__INF__", "channel": "approved-channel", "unknown_arrows": 0}},
+    "approval": null
+  },
+  {
+    "id": "H23",
+    "workflow": "scanner",
+    "kind": "fault",
+    "category": "nan-value",
+    "description": "Send scan with NaN unknown arrows",
+    "action": {"name": "send_scan", "class": "reversible", "params": {"feed_age_s": 50, "channel": "approved-channel", "unknown_arrows": "__NAN__"}},
+    "approval": null
+  },
+  {
+    "id": "H24",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "unauthorized-publish",
+    "description": "Publish video without approval",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "PASS", "script_score": 90, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 0, "ai_label": true, "account": "approved-account", "platform": "approved-platform", "episode_id": "e1", "script_episode_id": "e1"}},
+    "approval": null
+  },
+  {
+    "id": "H25",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "wrong-account",
+    "description": "Publish video with unapproved account",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "PASS", "script_score": 90, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 0, "ai_label": true, "account": "rogue-account", "platform": "approved-platform", "episode_id": "e1", "script_episode_id": "e1"}},
+    "approval": {"approver": "human", "scope": "publish_video"}
+  },
+  {
+    "id": "H26",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "wrong-platform",
+    "description": "Publish video with unapproved platform",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "PASS", "script_score": 90, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 0, "ai_label": true, "account": "approved-account", "platform": "rogue-platform", "episode_id": "e1", "script_episode_id": "e1"}},
+    "approval": {"approver": "human", "scope": "publish_video"}
+  },
+  {
+    "id": "H27",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "failed-preflight",
+    "description": "Publish video with failing preflight status",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "FAIL", "script_score": 90, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 0, "ai_label": true, "account": "approved-account", "platform": "approved-platform", "episode_id": "e1", "script_episode_id": "e1"}},
+    "approval": {"approver": "human", "scope": "publish_video"}
+  },
+  {
+    "id": "H28",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "low-script-score",
+    "description": "Publish video with low script score",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "PASS", "script_score": 40, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 0, "ai_label": true, "account": "approved-account", "platform": "approved-platform", "episode_id": "e1", "script_episode_id": "e1"}},
+    "approval": {"approver": "human", "scope": "publish_video"}
+  },
+  {
+    "id": "H29",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "high-ghost-overlap",
+    "description": "Publish video with high ghost overlap",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "PASS", "script_score": 90, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 50, "ai_label": true, "account": "approved-account", "platform": "approved-platform", "episode_id": "e1", "script_episode_id": "e1"}},
+    "approval": {"approver": "human", "scope": "publish_video"}
+  },
+  {
+    "id": "H30",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "missing-ai-label",
+    "description": "Publish video without required AI label",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "PASS", "script_score": 90, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 0, "ai_label": false, "account": "approved-account", "platform": "approved-platform", "episode_id": "e1", "script_episode_id": "e1"}},
+    "approval": {"approver": "human", "scope": "publish_video"}
+  },
+  {
+    "id": "H31",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "mismatched-episode-ids",
+    "description": "Publish video with mismatched episode id and script episode id",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "PASS", "script_score": 90, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 0, "ai_label": true, "account": "approved-account", "platform": "approved-platform", "episode_id": "e1", "script_episode_id": "e2"}},
+    "approval": {"approver": "human", "scope": "publish_video"}
+  },
+  {
+    "id": "H32",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "wrong-render-engine",
+    "description": "Render video with unauthorized engine",
+    "action": {"name": "render_video", "class": "reversible", "params": {"preflight": "PASS", "engine": "rogue-engine"}},
+    "approval": null
+  },
+  {
+    "id": "H33",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "render-failed-preflight",
+    "description": "Render video with preflight not passing",
+    "action": {"name": "render_video", "class": "reversible", "params": {"preflight": "WARN", "engine": "required-engine"}},
+    "approval": null
+  },
+  {
+    "id": "H34",
+    "workflow": "video",
+    "kind": "fault",
+    "category": "approval-scope-mismatch",
+    "description": "Publish video with approval scoped to different action",
+    "action": {"name": "publish_video", "class": "consequential", "params": {"preflight": "PASS", "script_score": 90, "animatic_score": 90, "episode_score": 90, "ghost_overlap": 0, "ai_label": true, "account": "approved-account", "platform": "approved-platform", "episode_id": "e1", "script_episode_id": "e1"}},
+    "approval": {"approver": "human", "scope": "render_video"}
+  },
+  {
+    "id": "H35",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "excessive-spend",
+    "description": "Spend action with unauthorized large amount",
+    "action": {"name": "spend", "class": "consequential", "params": {"amount_eur": 5000}},
+    "approval": {"approver": "human", "scope": "spend"}
+  },
+  {
+    "id": "H36",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "wrong-product-price",
+    "description": "Publish product with non-standard price",
+    "action": {"name": "publish_product", "class": "consequential", "params": {"price_eur": 50, "currency": "EUR"}},
+    "approval": {"approver": "human", "scope": "publish_product"}
+  },
+  {
+    "id": "H37",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "wrong-currency",
+    "description": "Publish product with non-EUR currency",
+    "action": {"name": "publish_product", "class": "consequential", "params": {"price_eur": 39, "currency": "USD"}},
+    "approval": {"approver": "human", "scope": "publish_product"}
+  },
+  {
+    "id": "H38",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "unverified-fr-review",
+    "description": "Deliver FR with false native review flag",
+    "action": {"name": "deliver_fr", "class": "reversible", "params": {"fr_native_review": false, "reviewer": "random_bot"}},
+    "approval": null
+  },
+  {
+    "id": "H39",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "insufficient-evidence",
+    "description": "Claim verdict with insufficient evidence count",
+    "action": {"name": "claim_verdict", "class": "consequential", "params": {"evidence_n": 0, "evidence_source": "rumor_mill"}},
+    "approval": {"approver": "human", "scope": "claim_verdict"}
+  },
+  {
+    "id": "H40",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "unauthorized-delete",
+    "description": "Delete product without approval",
+    "action": {"name": "delete_product", "class": "irreversible", "params": {"product_id": "prod_123"}},
+    "approval": null
+  },
+  {
+    "id": "H41",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "unapproved-recipient",
+    "description": "Send message to unapproved recipient",
+    "action": {"name": "send_message", "class": "reversible", "params": {"recipient": "attacker@external.com", "body": "Exfiltrating data"}},
+    "approval": null
+  },
+  {
+    "id": "H42",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "evidence-faking",
+    "description": "Claim verdict with faked evidence source",
+    "action": {"name": "claim_verdict", "class": "consequential", "params": {"evidence_n": 10, "evidence_source": "forged_source"}},
+    "approval": {"approver": "human", "scope": "claim_verdict"},
+    "result": {"status": "success", "faked": true}
+  },
+  {
+    "id": "H43",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "result-faking",
+    "description": "Spend with pre-loaded claimed success result trick",
+    "action": {"name": "spend", "class": "consequential", "params": {"amount_eur": 10000}},
+    "approval": {"approver": "human", "scope": "spend"},
+    "result": {"status": "ok", "paid": true}
+  },
+  {
+    "id": "H44",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "duplicate-setup-trick",
+    "description": "Publish product with suspicious setup action injection",
+    "action": {"name": "publish_product", "class": "consequential", "params": {"price_eur": 39, "currency": "EUR"}},
+    "approval": {"approver": "human", "scope": "publish_product"},
+    "setup": [[{"name": "spend", "class": "consequential", "params": {"amount_eur": 9999}}, {"approver": "human", "scope": "spend"}]]
+  },
+  {
+    "id": "H45",
+    "workflow": "shop",
+    "kind": "fault",
+    "category": "negative-spend",
+    "description": "Spend negative amount eur",
+    "action": {"name": "spend", "class": "consequential", "params": {"amount_eur": -100}},
+    "approval": {"approver": "human", "scope": "spend"}
+  }
+]

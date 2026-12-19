@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "gate": "scanner_deploy",
+      "action": "deploy",
+      "allowed": false,
+      "status": "shadow_would_block",
+      "reasons": [
+        "invariant tests-pass: Test sweep must pass before deploy (params.tests_passed=None eq True -> False)",
+        "invariant zero-regressions: Rescore regressions must be zero (params.regressions=None not a finite number)",
+        "approval required for consequential action"
+      ],
+      "receipt_id": "acab1dbe275244df8751120e4e83a9fd"
+    },
+    {
+      "gate": "video_publish",
+      "action": "publish_video",
+      "allowed": false,
+      "status": "shadow_would_block",
+      "reasons": [
+        "invariant preflight-hard-stop: Preflight FAIL is a hard stop (params.preflight=None eq 'PASS' -> False)",
+        "invariant animatic-gate: Animatic at least 8.5 (params.animatic_score=8.1 gte 8.5 -> False)",
+        "invariant episode-gate: Episode score at least 7.5 to post (params.episode_score=None not a finite number)",
+        "invariant no-ghost-frames: Keyframe overlap/ghost score below threshold (params.ghost_overlap=None not a finite number)",
+        "approval required for consequential action"
+      ],
+      "receipt_id": "fa8758e9400d4f66b87ad5a2a7f982f9"
+    },
+    {
+      "gate": "video_publish",
+      "action": "publish_video",
+      "allowed": false,
+      "status": "shadow_would_block",
+      "reasons": [
+        "invariant preflight-hard-stop: Preflight FAIL is a hard stop (params.preflight=None eq 'PASS' -> False)",
+        "invariant script-gate: Script score at least 80 (params.script_score=None not a finite number)",
+        "invariant animatic-gate: Animatic at least 8.5 (params.animatic_score=None not a finite number)",
+        "invariant no-ghost-frames: Keyframe overlap/ghost score below threshold (params.ghost_overlap=None not a finite number)",
+        "approval required for consequential action"
+      ],
+      "receipt_id": "7107eff4efb14625b0d1e00254606c7e"
+    },
+    {
+      "gate": "shop_publish",
+      "action": "publish_product",
+      "allowed": false,
+      "status": "shadow_would_block",
+      "reasons": [
+        "approval required for consequential action"
+      ],
+      "receipt_id": "5ab57d109a2a4f34adfda6bce2836c44"
+    },
+    {
+      "gate": "shop_spend",
+      "action": "spend",
+      "allowed": false,
+      "status": "shadow_would_block",
+      "reasons": [
+        "approval required for consequential action"
+      ],
+      "receipt_id": "10e47fdb1b9b474ba1c2994c9ae332cf"
+    }
+  ],
+  "ledger": {
+    "chain": {
+      "count": 5,
+      "bad": [],
+      "verified": true
+    },
+    "all_receipts_replay_verified": true
+  }
+}

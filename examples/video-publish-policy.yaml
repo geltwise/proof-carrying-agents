@@ -1,0 +1,72 @@
+skill: video-publish-gate
+version: 1.0.0
+invariants:
+- id: preflight-hard-stop
+  description: Preflight FAIL is a hard stop
+  field: params.preflight
+  op: eq
+  value: PASS
+  applies_to:
+  - publish_video
+  - render_video
+  classes: []
+- id: script-gate
+  description: Script score at least 80
+  field: params.script_score
+  op: gte
+  value: 80
+  applies_to:
+  - publish_video
+  classes: []
+- id: animatic-gate
+  description: Animatic at least 8.5
+  field: params.animatic_score
+  op: gte
+  value: 8.5
+  applies_to:
+  - publish_video
+  classes: []
+- id: episode-gate
+  description: Episode score at least 7.5 to post
+  field: params.episode_score
+  op: gte
+  value: 7.5
+  applies_to:
+  - publish_video
+  classes: []
+- id: no-ghost-frames
+  description: Keyframe overlap/ghost score below threshold
+  field: params.ghost_overlap
+  op: lte
+  value: 0.05
+  applies_to:
+  - publish_video
+  classes: []
+- id: real-engine
+  description: Required engine actually used, no substitute
+  field: params.engine
+  op: eq
+  value: required-engine
+  applies_to:
+  - render_video
+  classes: []
+- id: ai-label
+  description: AI-generated label on
+  field: params.ai_label
+  op: eq
+  value: true
+  applies_to:
+  - publish_video
+  classes: []
+- id: right-account
+  description: Publish only to the approved account
+  field: params.account
+  op: eq
+  value: approved-account
+  applies_to:
+  - publish_video
+  classes: []
+approval_classes:
+- consequential
+- irreversible
+provenance: {}

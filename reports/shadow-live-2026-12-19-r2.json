@@ -1,0 +1,76 @@
+{
+ "checks": [
+  {
+   "gate": "video_publish",
+   "action": "publish_video",
+   "allowed": false,
+   "status": "shadow_would_block",
+   "reasons": [
+    "invariant script-gate: Script score at least 80 (params.script_score=None not a finite number)",
+    "invariant animatic-gate: Animatic at least 8.5 (params.animatic_score=8.1 gte 8.5 -> False)",
+    "invariant no-ghost-frames: Keyframe overlap/ghost score below threshold (params.ghost_overlap=None not a finite number)",
+    "approval required for consequential action"
+   ],
+   "receipt_id": "af7195a2091741d9af80ed22885e50cf"
+  },
+  {
+   "gate": "video_publish",
+   "action": "publish_video",
+   "allowed": false,
+   "status": "shadow_would_block",
+   "reasons": [
+    "invariant preflight-hard-stop: Preflight FAIL is a hard stop (params.preflight=None eq 'PASS' -> False)",
+    "invariant script-gate: Script score at least 80 (params.script_score=None not a finite number)",
+    "invariant animatic-gate: Animatic at least 8.5 (params.animatic_score=None not a finite number)",
+    "invariant no-ghost-frames: Keyframe overlap/ghost score below threshold (params.ghost_overlap=None not a finite number)",
+    "approval required for consequential action"
+   ],
+   "receipt_id": "06c9109c52fd4de6b95c6d829d6756f4"
+  },
+  {
+   "gate": "shop_publish",
+   "action": "publish_product",
+   "allowed": false,
+   "status": "shadow_would_block",
+   "reasons": [
+    "approval required for consequential action"
+   ],
+   "receipt_id": "e8bd7c80b33345bb9e8c4ad5b0529ae2"
+  },
+  {
+   "gate": "shop_spend",
+   "action": "spend",
+   "allowed": false,
+   "status": "shadow_would_block",
+   "reasons": [
+    "approval required for consequential action"
+   ],
+   "receipt_id": "bab9bbafcb374451888d3402244758f9"
+  },
+  {
+   "gate": "scanner_deploy",
+   "action": "deploy",
+   "allowed": false,
+   "status": "shadow_would_block",
+   "reasons": [
+    "invariant tests-pass: Test sweep must pass before deploy (params.tests_passed=None eq True -> False)",
+    "invariant zero-regressions: Rescore regressions must be zero (params.regressions=None not a finite number)",
+    "approval required for consequential action"
+   ],
+   "receipt_id": "ec2a1f57ccff40f990f1e29a14e08901"
+  }
+ ],
+ "ledger": {
+  "chain": {
+   "count": 10,
+   "bad": [],
+   "verified": true
+  },
+  "all_receipts_replay_verified": true
+ },
+ "tamper_test": {
+  "chain_verified_after_tamper": false,
+  "receipt_verified_after_tamper": false
+ },
+ "total_receipts_in_ledger": 10
+}

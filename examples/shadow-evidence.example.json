@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {"gate": "scanner_deploy",
+     "evidence": {"tests_passed": true, "regressions": 0},
+     "approval": {"approver": "human", "scope": "deploy"}},
+    {"gate": "video_publish",
+     "evidence": {"preflight": "PASS", "script_score": 86,
+                  "animatic_score": 8.7, "episode_score": 7.8,
+                  "ghost_overlap": 0.01, "ai_label": true,
+                  "account": "approved-account"},
+     "approval": {"approver": "human", "scope": "publish_video"}},
+    {"gate": "shop_publish",
+     "evidence": {"price_eur": 39, "currency": "EUR"},
+     "approval": {"approver": "human", "scope": "publish_product"}},
+    {"gate": "shop_spend",
+     "evidence": {"amount_eur": 0},
+     "approval": {"approver": "human", "scope": "spend"}}
+  ]
+}
